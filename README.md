@@ -1,6 +1,28 @@
 # PowerShell Enterprise Infrastructure Toolkit
 
-Eight standalone administrative utilities for authorized Windows, SQL Server, VMware, DNS, Active Directory, IIS and web-service environments.
+Standalone administrative utilities for authorized Windows, SQL Server, VMware, DNS, Active Directory, IIS and web-service environments.
+
+## Read-only Windows administration scripts
+
+| Script | Use |
+|---|---|
+| [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1) | Audit directory access control entries. Supports recursion and explicit entries only. |
+| [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1) | Identify files older than a retention cutoff without deleting them. |
+| [Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) | Inventory fixed logical disks, capacity, and percentage free. |
+| [Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1) | Query a bounded time window and return event metadata with optional event IDs. |
+| [Get-WindowsStartupHealth.ps1](Windows/Get-WindowsStartupHealth.ps1) | Check last boot time and flag automatic services that are currently stopped for review. |
+
+```powershell
+.\Security\Get-FolderPermissionInventory.ps1 -LiteralPath 'C:\Example' -Recurse -ExplicitOnly
+.\Storage\Get-FileRetentionCandidates.ps1 -LiteralPath 'C:\Example' -OlderThanDays 120 -Recurse
+.\Storage\Get-LogicalDiskInventory.ps1
+.\Monitoring\Get-WindowsEventLogSummary.ps1 -LogName System -EventId 41,6008
+.\Windows\Get-WindowsStartupHealth.ps1
+```
+
+The CIM scripts accept caller-owned `-CimSession` objects. Remote event collection requires access to the target Windows event log. Both filesystem scripts skip reparse points. The permissions report lists configured entries, with effective access subject to additional Windows and share policies.
+
+All five scripts passed PowerShell 7.4.19 parsing and local fixture or mock checks. Windows PowerShell 5.1 is the intended baseline. Live Windows, remote CIM and Windows event-log integration still require validation. These are independent AI-assisted implementations of administrative tasks identified in supplied examples.
 
 ## Download individual scripts
 
@@ -40,4 +62,4 @@ Windows PowerShell 5.1 is the intended baseline, with applicable RSAT, DnsServer
 
 Independent engineering portfolio curated by J. C. Glover. These are AI-assisted adaptations of supplied administrative scripts; exclusive original authorship and redistribution rights have not been established. Original third-party health scripts are excluded. No license is granted pending rights review. Public download availability is not a grant of redistribution rights.
 
-No live execution or PowerShell parser validation was performed. Treat scripts as engineering examples requiring review and testing in a nonproduction environment before use. This collection is independent of the proprietary Silver Wins runtime.
+The original download collection did not receive live execution or PowerShell parser validation during its initial review. Treat scripts as engineering examples requiring review and testing in a nonproduction environment before use. This collection is independent of the proprietary Silver Wins runtime.
