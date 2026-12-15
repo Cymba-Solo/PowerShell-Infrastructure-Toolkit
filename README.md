@@ -2,7 +2,81 @@
 
 Standalone administrative utilities for authorized Windows, SQL Server, VMware, DNS, Active Directory, IIS and web-service environments.
 
-## Read-only Windows administration scripts
+## Start here
+
+Run from the repository root against an authorized lab environment. The output below uses **fictional lab data** to illustrate selected fields. It does not represent a live integration test.
+
+### 1. Active Directory migration readiness
+
+Collect forest, domain, controller, trust, and replication evidence before planning a migration. Requires the ActiveDirectory module and directory read access.
+
+```powershell
+.\Active-Directory\Get-ADMigrationReadiness.ps1 -DomainController 'dc01.example.test' |
+    Select-Object Check, Status, @{Name='Items'; Expression={$_.Data.Count}}
+```
+
+```text
+Check                Status     Items
+-----                ------     -----
+Forest               Collected      1
+Controllers          Collected      2
+ReplicationFailures  Collected      0
+```
+
+**Validation** · Windows AD integration pending. A collection result of **Collected** means the query completed. Migration approval requires separate review.
+
+### 2. DNS infrastructure audit
+
+Review IPv4 addresses shared across host records and identify mixed aging states. Requires the DnsServer module and access to the selected zones.
+
+```powershell
+.\DNS\Get-DNSInfrastructureAudit.ps1 -ComputerName 'dns01.example.test' -ZoneName 'example.test' |
+    Select-Object Address, Count, ReviewSharedAddress, ReviewMixedAging
+```
+
+```text
+Address        Count ReviewSharedAddress ReviewMixedAging
+-------        ----- ------------------- ----------------
+192.0.2.25         2                True             True
+```
+
+**Validation** · Live Windows DNS testing pending. A shared address can be intentional.
+
+### 3. Folder permission inventory
+
+Review explicit access control entries before migrating a file share. Requires access to read the target folders' Windows ACLs.
+
+```powershell
+.\Security\Get-FolderPermissionInventory.ps1 -LiteralPath 'C:\Example\Finance' -Recurse -ExplicitOnly |
+    Select-Object Path, Identity, Rights, AccessType
+```
+
+```text
+Path                Identity         Rights         AccessType
+----                --------         ------         ----------
+C:\Example\Finance  EXAMPLE\FinRead  ReadAndExecute Allow
+```
+
+**Validation** · PowerShell 7.4.19 parser and mocked ACL and traversal checks passed. Live Windows ACL testing pending. Output describes configured entries. Effective access also depends on group membership, share permissions, and access evaluation.
+
+## Script catalog
+
+| Area | Tools |
+|---|---|
+| Active Directory | [Get-ADMigrationReadiness.ps1](Active-Directory/Get-ADMigrationReadiness.ps1)<br>[Get-EmptyADGroup.ps1](Active-Directory/Get-EmptyADGroup.ps1) |
+| DNS | [Get-DcDnsDiagnostic.ps1](DNS/Get-DcDnsDiagnostic.ps1)<br>[Get-DNSInfrastructureAudit.ps1](DNS/Get-DNSInfrastructureAudit.ps1) |
+| Database | [Get-SqlCpuInventory.ps1](Database/Get-SqlCpuInventory.ps1) |
+| Messaging | [Get-ExchangeInfrastructureHealth.ps1](Messaging/Get-ExchangeInfrastructureHealth.ps1) |
+| Monitoring | [Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
+| Patch management | [Get-EnterprisePatchInventory.ps1](Patch-Management/Get-EnterprisePatchInventory.ps1) |
+| Security and IIS | [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1)<br>[Get-TlsCipherExposure.ps1](Security/Get-TlsCipherExposure.ps1)<br>[Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) |
+| Storage | [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1)<br>[Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) |
+| Virtualization | [Get-VMHostNetworkInventory.ps1](Virtualization/Get-VMHostNetworkInventory.ps1)<br>[vCheck upstream reference](Virtualization/vCheck/README.md) |
+| Windows | [Get-WindowsStartupHealth.ps1](Windows/Get-WindowsStartupHealth.ps1) |
+
+Open a script and choose **Download raw file**, or use **Code → Download ZIP** to download the toolkit.
+
+## Additional read-only examples
 
 | Script | Use |
 |---|---|
@@ -23,21 +97,6 @@ Standalone administrative utilities for authorized Windows, SQL Server, VMware, 
 The CIM scripts accept caller-owned `-CimSession` objects. Remote event collection requires access to the target Windows event log. Both filesystem scripts skip reparse points. The permissions report lists configured entries, with effective access subject to additional Windows and share policies.
 
 All five scripts passed PowerShell 7.4.19 parsing and local fixture or mock checks. Windows PowerShell 5.1 is the intended baseline. Live Windows, remote CIM and Windows event-log integration still require validation. These are independent AI-assisted implementations of administrative tasks identified in supplied examples.
-
-## Download individual scripts
-
-| Utility | Download |
-|---|---|
-| [Get-SqlCpuInventory.ps1](Database/Get-SqlCpuInventory.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Database/Get-SqlCpuInventory.ps1) |
-| [Get-VMHostNetworkInventory.ps1](Virtualization/Get-VMHostNetworkInventory.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Virtualization/Get-VMHostNetworkInventory.ps1) |
-| [Get-EmptyADGroup.ps1](Active-Directory/Get-EmptyADGroup.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Active-Directory/Get-EmptyADGroup.ps1) |
-| [Get-DcDnsDiagnostic.ps1](DNS/Get-DcDnsDiagnostic.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/DNS/Get-DcDnsDiagnostic.ps1) |
-| [Get-DNSInfrastructureAudit.ps1](DNS/Get-DNSInfrastructureAudit.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/DNS/Get-DNSInfrastructureAudit.ps1) |
-| [Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Security/Set-IISSecurityHeaders.ps1) |
-| [Get-EnterprisePatchInventory.ps1](Patch-Management/Get-EnterprisePatchInventory.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Patch-Management/Get-EnterprisePatchInventory.ps1) |
-| [Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) | [Raw script](https://raw.githubusercontent.com/Cymba-Solo/PowerShell-Infrastructure-Toolkit/main/Monitoring/Test-WebServiceHealth.ps1) |
-
-Use the GitHub file page's Download raw file option, or save the raw script link. Download the entire collection using Code > Download ZIP.
 
 ## Usage examples
 
