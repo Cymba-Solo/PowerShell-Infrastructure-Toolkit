@@ -59,6 +59,19 @@ C:\Example\Finance  EXAMPLE\FinRead  ReadAndExecute Allow
 
 **Validation** · PowerShell 7.4.19 parser and mocked ACL and traversal checks passed. Live Windows ACL testing pending. Output describes configured entries. Effective access also depends on group membership, share permissions, and access evaluation.
 
+## Choose a starting point
+
+```mermaid
+flowchart TD
+ A{"What are you reviewing?"}
+ A -->|Domain migration| B["AD migration readiness"]
+ A -->|DNS cutover| C["DNS infrastructure audit"]
+ A -->|File share migration| D["Folder permission inventory"]
+ A -->|Routine operations| E["Administration scenarios"]
+```
+
+[Go to the three quick-start examples](#start-here) or [browse the administration scenarios](docs/administration-scenarios.md).
+
 ## Script catalog
 
 | Area | Tools |
