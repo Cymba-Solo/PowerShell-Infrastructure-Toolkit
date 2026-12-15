@@ -67,14 +67,18 @@ C:\Example\Finance  EXAMPLE\FinRead  ReadAndExecute Allow
 | DNS | [Get-DcDnsDiagnostic.ps1](DNS/Get-DcDnsDiagnostic.ps1)<br>[Get-DNSInfrastructureAudit.ps1](DNS/Get-DNSInfrastructureAudit.ps1) |
 | Database | [Get-SqlCpuInventory.ps1](Database/Get-SqlCpuInventory.ps1) |
 | Messaging | [Get-ExchangeInfrastructureHealth.ps1](Messaging/Get-ExchangeInfrastructureHealth.ps1) |
-| Monitoring | [Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
+| Monitoring | [Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1) · [Scenario](docs/administration-scenarios.md#get-windowseventlogsummary)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
 | Patch management | [Get-EnterprisePatchInventory.ps1](Patch-Management/Get-EnterprisePatchInventory.ps1) |
-| Security and IIS | [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1)<br>[Get-TlsCipherExposure.ps1](Security/Get-TlsCipherExposure.ps1)<br>[Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) |
-| Storage | [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1)<br>[Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) |
+| Security and IIS | [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-folderpermissioninventory)<br>[Get-TlsCipherExposure.ps1](Security/Get-TlsCipherExposure.ps1)<br>[Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) |
+| Storage | [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1) · [Scenario](docs/administration-scenarios.md#get-fileretentioncandidates)<br>[Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-logicaldiskinventory) |
 | Virtualization | [Get-VMHostNetworkInventory.ps1](Virtualization/Get-VMHostNetworkInventory.ps1)<br>[vCheck upstream reference](Virtualization/vCheck/README.md) |
-| Windows | [Get-WindowsStartupHealth.ps1](Windows/Get-WindowsStartupHealth.ps1) |
+| Windows | [Get-WindowsStartupHealth.ps1](Windows/Get-WindowsStartupHealth.ps1) · [Scenario](docs/administration-scenarios.md#get-windowsstartuphealth) |
 
 Open a script and choose **Download raw file**, or use **Code → Download ZIP** to download the toolkit.
+
+## Checked PowerShell scenarios
+
+The [administration scenario guide](docs/administration-scenarios.md) shows when to run each of the five parser-checked utilities, which fields to inspect, and how to act on the sample result.
 
 ## Additional read-only examples
 
