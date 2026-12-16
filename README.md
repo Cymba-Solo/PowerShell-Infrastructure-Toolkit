@@ -2,6 +2,10 @@
 
 Standalone administrative utilities for authorized Windows, SQL Server, VMware, DNS, Active Directory, IIS and web-service environments.
 
+## Featured tool
+
+[ErrorFinder v14](Monitoring/ErrorFinder/README.md) correlates Windows events, application logs, and user symptoms to guide incident triage. Its companion HealthScan script provides a broader Windows health assessment. The guide includes an incident workflow diagram, offline and AI-assisted examples, and reproducible simulation results.
+
 ## Start here
 
 Run from the repository root against an authorized lab environment. The output below uses **fictional lab data** to illustrate selected fields. It does not represent a live integration test.
@@ -80,7 +84,7 @@ flowchart TD
 | DNS | [Get-DcDnsDiagnostic.ps1](DNS/Get-DcDnsDiagnostic.ps1)<br>[Get-DNSInfrastructureAudit.ps1](DNS/Get-DNSInfrastructureAudit.ps1) |
 | Database | [Get-SqlCpuInventory.ps1](Database/Get-SqlCpuInventory.ps1) |
 | Messaging | [Get-ExchangeInfrastructureHealth.ps1](Messaging/Get-ExchangeInfrastructureHealth.ps1) |
-| Monitoring | [Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1) · [Scenario](docs/administration-scenarios.md#get-windowseventlogsummary)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
+| Monitoring | [ErrorFinder and HealthScan](Monitoring/ErrorFinder/README.md)<br>[Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1) · [Scenario](docs/administration-scenarios.md#get-windowseventlogsummary)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
 | Patch management | [Get-EnterprisePatchInventory.ps1](Patch-Management/Get-EnterprisePatchInventory.ps1) |
 | Security and IIS | [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-folderpermissioninventory)<br>[Get-TlsCipherExposure.ps1](Security/Get-TlsCipherExposure.ps1)<br>[Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) |
 | Storage | [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1) · [Scenario](docs/administration-scenarios.md#get-fileretentioncandidates)<br>[Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-logicaldiskinventory) |
