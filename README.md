@@ -76,6 +76,22 @@ flowchart TD
 
 [Go to the three quick-start examples](#start-here) or [browse the administration scenarios](docs/administration-scenarios.md).
 
+## Silver Wins — SharePoint migration inventory (engineering preview)
+
+Curated, AI-assisted modernizations of MIT-licensed scripts by Bart Kuppens (2016). Original attribution and [upstream license](SharePoint/LICENSE.upstream.md) are retained.
+
+| Tool | Purpose |
+|---|---|
+| [Get-SPWebTemplateInventory.ps1](SharePoint/Get-SPWebTemplateInventory.ps1) | Count web templates within an explicitly selected site collection before migration. |
+| [Get-SPEventReceiverInventory.ps1](SharePoint/Get-SPEventReceiverInventory.ps1) | Inventory list event receivers and optionally filter by exact assembly identity. |
+
+Both scripts are read-only, return structured objects, require an explicit site collection URL, stop on errors and dispose SharePoint objects in finally blocks. Intended for authorized on-premises SharePoint farms using Windows PowerShell 5.1; not SharePoint Online. Static review only: parser and live farm tests are pending. Review and test in a lab before use. Reports may contain sensitive infrastructure metadata.
+
+```powershell
+.\SharePoint\Get-SPWebTemplateInventory.ps1 -SiteUrl 'https://sharepoint.example.test/sites/demo'
+.\SharePoint\Get-SPEventReceiverInventory.ps1 -SiteUrl 'https://sharepoint.example.test/sites/demo'
+```
+
 ## Script catalog
 
 | Area | Tools |
@@ -87,6 +103,7 @@ flowchart TD
 | Monitoring | [ErrorFinder and HealthScan](Monitoring/ErrorFinder/README.md)<br>[Get-WindowsEventLogSummary.ps1](Monitoring/Get-WindowsEventLogSummary.ps1) · [Scenario](docs/administration-scenarios.md#get-windowseventlogsummary)<br>[Get-WindowsServerHealth.ps1](Monitoring/Get-WindowsServerHealth.ps1)<br>[Test-WebServiceHealth.ps1](Monitoring/Test-WebServiceHealth.ps1) |
 | Patch management | [Get-EnterprisePatchInventory.ps1](Patch-Management/Get-EnterprisePatchInventory.ps1) |
 | Security and IIS | [Get-FolderPermissionInventory.ps1](Security/Get-FolderPermissionInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-folderpermissioninventory)<br>[Get-TlsCipherExposure.ps1](Security/Get-TlsCipherExposure.ps1)<br>[Set-IISSecurityHeaders.ps1](Security/Set-IISSecurityHeaders.ps1) |
+| SharePoint | [Web template inventory](SharePoint/Get-SPWebTemplateInventory.ps1)<br>[Event receiver inventory](SharePoint/Get-SPEventReceiverInventory.ps1) |
 | Storage | [Get-FileRetentionCandidates.ps1](Storage/Get-FileRetentionCandidates.ps1) · [Scenario](docs/administration-scenarios.md#get-fileretentioncandidates)<br>[Get-LogicalDiskInventory.ps1](Storage/Get-LogicalDiskInventory.ps1) · [Scenario](docs/administration-scenarios.md#get-logicaldiskinventory) |
 | Virtualization | [Get-VMHostNetworkInventory.ps1](Virtualization/Get-VMHostNetworkInventory.ps1)<br>[vCheck upstream reference](Virtualization/vCheck/README.md) |
 | Windows | [Get-WindowsStartupHealth.ps1](Windows/Get-WindowsStartupHealth.ps1) · [Scenario](docs/administration-scenarios.md#get-windowsstartuphealth) |
@@ -140,6 +157,6 @@ Windows PowerShell 5.1 is the intended baseline, with applicable RSAT, DnsServer
 
 ## Provenance and validation
 
-Independent engineering portfolio curated by J. C. Glover. These are AI-assisted adaptations of supplied administrative scripts; exclusive original authorship and redistribution rights have not been established. Original third-party health scripts are excluded. No license is granted pending rights review. Public download availability is not a grant of redistribution rights.
+Independent engineering portfolio curated by J. C. Glover. These are AI-assisted adaptations of supplied administrative scripts; exclusive original authorship and redistribution rights have not been established. Original third-party health scripts are excluded. Except for the explicitly MIT-licensed SharePoint adaptations, no license is granted pending rights review. Public download availability is not a grant of redistribution rights.
 
 The original download collection did not receive live execution or PowerShell parser validation during its initial review. Treat scripts as engineering examples requiring review and testing in a nonproduction environment before use. This collection is independent of the proprietary Silver Wins runtime.
