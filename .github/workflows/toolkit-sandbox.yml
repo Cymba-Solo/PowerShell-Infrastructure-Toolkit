@@ -1,0 +1,46 @@
+name: Toolkit sandbox
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.ps1'
+      - '**.psm1'
+      - '.github/workflows/toolkit-sandbox.yml'
+permissions:
+  contents: read
+jobs:
+  parser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            shell: powershell
+          - os: windows-latest
+            shell: pwsh
+          - os: ubuntu-latest
+            shell: pwsh
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Parse every PowerShell source without executing it
+        shell: ${{ matrix.shell }}
+        run: |
+          $files = @(Get-ChildItem -LiteralPath . -Recurse -File | Where-Object { $_.Extension -in '.ps1','.psm1','.psd1' })
+          if ($files.Count -eq 0) { throw 'No PowerShell sources found' }
+          $results = foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors)
+            [pscustomobject]@{ File = $file.FullName.Substring((Get-Location).Path.Length + 1); Passed = ($errors.Count -eq 0); Errors = @($errors | ForEach-Object { $_.Message }) }
+          }
+          $results | ConvertTo-Json -Depth 5 | Set-Content sandbox-results.json
+          $results | Format-Table File,Passed -AutoSize
+          if (@($results | Where-Object { -not $_.Passed }).Count) { throw 'Parser qualification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parser-${{ matrix.os }}-${{ matrix.shell }}
+          path: sandbox-results.json
